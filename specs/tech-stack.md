@@ -27,9 +27,9 @@ and time strings in TypeScript; prices are integer UZS amounts.
   can have zero or one pre-order. `total` is the sum of item subtotals.
 - **OrderItem**: `id`, `quantity`, `menuItemId`. Each order item refers to one
   menu item; its subtotal is quantity multiplied by that item's price.
-- **MenuItem**: `id`, `name`, `category`, `priceUzs`, `prepTimeHours`,
-  `imagePath`. Images use local asset paths. `prepTimeHours` supports the dish
-  detail view and preparation planning.
+- **MenuItem**: `id`, `name`, `category`, `priceUzs`, `prepTimeMin`,
+  `imagePath`. Images use local asset paths. `prepTimeMin` is the preparation
+  time in minutes and supports the dish detail view and preparation planning.
 
 The sequence diagram's `BookingService` is application logic, not a stored
 record: it checks mock table availability, creates the booking and optional
