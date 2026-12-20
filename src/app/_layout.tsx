@@ -25,6 +25,7 @@ export default function RootLayout() {
         <Tabs.Screen name="index" options={{ title: 'Home', tabBarAccessibilityLabel: 'Home tab' }} />
         <Tabs.Screen name="menu" options={{ title: 'Menu', tabBarAccessibilityLabel: 'Menu tab' }} />
         <Tabs.Screen name="bookings" options={{ title: 'My Bookings', tabBarAccessibilityLabel: 'My Bookings tab' }} />
+        <Tabs.Screen name="booking" options={{ href: null }} />
       </Tabs>
     </>
   );
