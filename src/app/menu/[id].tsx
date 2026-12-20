@@ -2,10 +2,12 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { formatPrice, menuItems } from '../../data/menu';
+import { useBookingStore } from '../../data/bookingStore';
 
 export default function DishDetailsScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
+  const store = useBookingStore();
   const item = menuItems.find((dish) => dish.id === id);
 
   if (!item) {
@@ -36,8 +38,8 @@ export default function DishDetailsScreen() {
           <Text style={styles.detailLabel}>Preparation time</Text>
           <Text style={styles.detailValue}>{item.prepTimeMin} minutes</Text>
         </View>
-        <Pressable accessibilityRole="button" disabled style={styles.disabledButton}>
-          <Text style={styles.disabledButtonText}>Add to pre-order</Text>
+        <Pressable accessibilityRole="button" onPress={() => { if (store.draft) { store.addItem(item); router.replace('/preorder' as never); } else router.push('/booking'); }} style={styles.disabledButton}>
+          <Text style={styles.disabledButtonText}>{store.draft ? 'Add to pre-order' : 'Book a table to pre-order'}</Text>
         </Pressable>
       </ScrollView>
     </SafeAreaView>

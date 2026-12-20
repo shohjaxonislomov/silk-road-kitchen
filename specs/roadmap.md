@@ -26,7 +26,7 @@ relationships in `docs/uml/class-diagram.jpg`.
 - [x] Add an **Add to pre-order** button placeholder; the action remains a
       placeholder until Phase C.
 
-## Phase B — Booking form and table availability (Phases 4+5)
+## Phase B — Booking form and table availability (Phases 4+5) — Complete
 - [x] Add a booking form for date, time, guest count, name, and phone.
 - [x] Limit selectable dates to today through the next 30 days and guest count
       to 1–10.
@@ -38,21 +38,21 @@ relationships in `docs/uml/class-diagram.jpg`.
 - [x] If no table is available, explain that and let the guest choose another
       date or time, following the sequence diagram's alternate path.
 
-## Phase C — Pre-order and booking confirmation (Phases 6+7)
-- [ ] Let the guest add menu items and adjust quantities.
-- [ ] Show each dish, quantity, subtotal, and the total in UZS.
-- [ ] Permit a booking without a pre-order.
-- [ ] Block pre-order confirmation when the booking is less than two hours
+## Phase C — Pre-order and booking confirmation (Phases 6+7) — Complete
+- [x] Let the guest add menu items and adjust quantities.
+- [x] Show each dish, quantity, subtotal, and the total in UZS.
+- [x] Permit a booking without a pre-order.
+- [x] Block pre-order confirmation when the booking is less than two hours
       away, explain the rule, and let the guest continue with the table booking.
-- [ ] On confirmation, create the `Booking` and optional `PreOrder` with their
+- [x] On confirmation, create the `Booking` and optional `PreOrder` with their
       related IDs and confirmed status.
-- [ ] Have `PreOrder` compute `startCookingTime` as the booking time minus the
+- [x] Have `PreOrder` compute `startCookingTime` as the booking time minus the
       longest preparation time in minutes among its dishes, and show it in the
       demo kitchen receipt.
-- [ ] Return and display a booking confirmation number.
-- [ ] Show a local/demo kitchen receipt confirmation containing each dish and
+- [x] Return and display a booking confirmation number.
+- [x] Show a local/demo kitchen receipt confirmation containing each dish and
       quantity; do not add a kitchen screen or remote integration.
-- [ ] Keep bookings in memory until the app closes.
+- [x] Keep bookings in memory until the app closes.
 
 ## Phase D — My Bookings (Phase 8)
 - [ ] List the current in-memory bookings with date, time, table, and guest
