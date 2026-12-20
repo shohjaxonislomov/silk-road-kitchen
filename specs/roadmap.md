@@ -11,11 +11,11 @@ the calls in `docs/uml/sequence-diagram.jpg`. The data follows the classes and
 relationships in `docs/uml/class-diagram.jpg`.
 
 ## Phase 1 — App shell and home
-- [ ] Remove the Expo template example code using the project's reset script.
-- [ ] Add tab navigation for Home, Menu, and My Bookings.
-- [ ] Build the home screen from `docs/wireframes/`: restaurant name and photo,
+- [x] Remove the Expo template example code using the project's reset script.
+- [x] Add tab navigation for Home, Menu, and My Bookings.
+- [x] Build the home screen from `docs/wireframes/`: restaurant name and photo,
       opening hours, and **Book a table** and **View menu** buttons.
-- [ ] Apply the warm, high-contrast base styles and minimum text/button sizes.
+- [x] Apply the warm, high-contrast base styles and minimum text/button sizes.
 
 ## Phase 2 — Menu list
 - [ ] Add fixed TypeScript `MenuItem` mock data with IDs, local image paths,
