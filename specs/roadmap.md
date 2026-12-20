@@ -17,24 +17,20 @@ relationships in `docs/uml/class-diagram.jpg`.
       opening hours, and **Book a table** and **View menu** buttons.
 - [x] Apply the warm, high-contrast base styles and minimum text/button sizes.
 
-## Phase 2 — Menu list
+## Phase A — Menu list and dish details (Phases 2+3)
 - [ ] Add fixed TypeScript `MenuItem` mock data with IDs, local image paths,
       category, UZS price, and preparation time in minutes (`prepTimeMin`).
 - [ ] Show menu items grouped by category with photo, name, and clear UZS price.
 - [ ] Make each menu item open its details screen.
-
-## Phase 3 — Dish details
 - [ ] Show the selected dish photo, name, price, and preparation time in minutes.
 - [ ] Add an **Add to pre-order** button placeholder; the action remains a
-      placeholder until Phase 6.
+      placeholder until Phase C.
 
-## Phase 4 — Booking details form
+## Phase B — Booking form and table availability (Phases 4+5)
 - [ ] Add a booking form for date, time, guest count, name, and phone.
 - [ ] Limit selectable dates to today through the next 30 days and guest count
       to 1–10.
 - [ ] Validate required fields and show readable inline messages.
-
-## Phase 5 — Table availability
 - [ ] Add mock `Table` records with IDs, numbers, and seat counts.
 - [ ] Check tables for the chosen date and time, including existing in-memory
       bookings; only offer a table with enough seats.
@@ -42,14 +38,12 @@ relationships in `docs/uml/class-diagram.jpg`.
 - [ ] If no table is available, explain that and let the guest choose another
       date or time, following the sequence diagram's alternate path.
 
-## Phase 6 — Pre-order builder
+## Phase C — Pre-order and booking confirmation (Phases 6+7)
 - [ ] Let the guest add menu items and adjust quantities.
 - [ ] Show each dish, quantity, subtotal, and the total in UZS.
 - [ ] Permit a booking without a pre-order.
 - [ ] Block pre-order confirmation when the booking is less than two hours
       away, explain the rule, and let the guest continue with the table booking.
-
-## Phase 7 — Confirm booking and pre-order
 - [ ] On confirmation, create the `Booking` and optional `PreOrder` with their
       related IDs and confirmed status.
 - [ ] Have `PreOrder` compute `startCookingTime` as the booking time minus the
@@ -60,7 +54,7 @@ relationships in `docs/uml/class-diagram.jpg`.
       quantity; do not add a kitchen screen or remote integration.
 - [ ] Keep bookings in memory until the app closes.
 
-## Phase 8 — My Bookings
+## Phase D — My Bookings (Phase 8)
 - [ ] List the current in-memory bookings with date, time, table, and guest
       count, following `docs/wireframes/02-confirmed-my-bookings.jpg`.
 - [ ] Show the booking number and pre-order summary when present.
