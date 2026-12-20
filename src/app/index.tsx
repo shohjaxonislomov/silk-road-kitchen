@@ -16,23 +16,10 @@ const colors = {
 
 export default function HomeScreen() {
   const router = useRouter();
-  const [showBookingPlaceholder, setShowBookingPlaceholder] = useState(false);
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        {showBookingPlaceholder ? (
-          <>
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => setShowBookingPlaceholder(false)}
-              style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}>
-              <Text style={styles.secondaryButtonText}>Back</Text>
-            </Pressable>
-            <Text accessibilityRole="header" style={styles.bookingMessage}>Booking is coming soon.</Text>
-          </>
-        ) : (
-          <>
         <Text style={styles.eyebrow}>WELCOME</Text>
         <Text style={styles.title}>Silk Road{ '\n' }Kitchen</Text>
         <Text style={styles.intro}>A warm table, rich traditions, and good food shared together.</Text>
@@ -54,7 +41,7 @@ export default function HomeScreen() {
 
         <Pressable
           accessibilityRole="button"
-          onPress={() => setShowBookingPlaceholder(true)}
+          onPress={() => router.navigate('./booking')}
           style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}>
           <Text style={styles.primaryButtonText}>Book a table</Text>
         </Pressable>
@@ -64,8 +51,6 @@ export default function HomeScreen() {
           style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}>
           <Text style={styles.secondaryButtonText}>View menu</Text>
         </Pressable>
-          </>
-        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -115,6 +100,5 @@ const styles = StyleSheet.create({
   primaryButtonText: { color: '#FFFFFF', fontSize: 20, fontWeight: '700' },
   secondaryButton: { minHeight: 60, borderRadius: 14, backgroundColor: colors.paper, borderWidth: 2, borderColor: colors.rust, justifyContent: 'center', alignItems: 'center' },
   secondaryButtonText: { color: colors.rustDark, fontSize: 20, fontWeight: '700' },
-  bookingMessage: { color: colors.ink, fontSize: 24, fontWeight: '700', marginTop: 24 },
   pressed: { opacity: 0.82 },
 });

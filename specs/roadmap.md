@@ -27,15 +27,15 @@ relationships in `docs/uml/class-diagram.jpg`.
       placeholder until Phase C.
 
 ## Phase B — Booking form and table availability (Phases 4+5)
-- [ ] Add a booking form for date, time, guest count, name, and phone.
-- [ ] Limit selectable dates to today through the next 30 days and guest count
+- [x] Add a booking form for date, time, guest count, name, and phone.
+- [x] Limit selectable dates to today through the next 30 days and guest count
       to 1–10.
-- [ ] Validate required fields and show readable inline messages.
-- [ ] Add mock `Table` records with IDs, numbers, and seat counts.
-- [ ] Check tables for the chosen date and time, including existing in-memory
+- [x] Validate required fields and show readable inline messages.
+- [x] Add mock `Table` records with IDs, numbers, and seat counts.
+- [x] Check tables for the chosen date and time, including existing in-memory
       bookings; only offer a table with enough seats.
-- [ ] Show an available time/table when found.
-- [ ] If no table is available, explain that and let the guest choose another
+- [x] Show an available time/table when found.
+- [x] If no table is available, explain that and let the guest choose another
       date or time, following the sequence diagram's alternate path.
 
 ## Phase C — Pre-order and booking confirmation (Phases 6+7)
