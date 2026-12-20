@@ -19,14 +19,14 @@ relationships in `docs/uml/class-diagram.jpg`.
 
 ## Phase 2 — Menu list
 - [ ] Add fixed TypeScript `MenuItem` mock data with IDs, local image paths,
-      category, UZS price, and preparation time.
+      category, UZS price, and preparation time in minutes (`prepTimeMin`).
 - [ ] Show menu items grouped by category with photo, name, and clear UZS price.
 - [ ] Make each menu item open its details screen.
 
 ## Phase 3 — Dish details
-- [ ] Show the selected dish photo, name, price, and preparation time.
-- [ ] Add an **Add to pre-order** action that is available from the dish detail
-      flow and can be used while a guest is building a booking.
+- [ ] Show the selected dish photo, name, price, and preparation time in minutes.
+- [ ] Add an **Add to pre-order** button placeholder; the action remains a
+      placeholder until Phase 6.
 
 ## Phase 4 — Booking details form
 - [ ] Add a booking form for date, time, guest count, name, and phone.
@@ -52,6 +52,9 @@ relationships in `docs/uml/class-diagram.jpg`.
 ## Phase 7 — Confirm booking and pre-order
 - [ ] On confirmation, create the `Booking` and optional `PreOrder` with their
       related IDs and confirmed status.
+- [ ] Have `PreOrder` compute `startCookingTime` as the booking time minus the
+      longest preparation time in minutes among its dishes, and show it in the
+      demo kitchen receipt.
 - [ ] Return and display a booking confirmation number.
 - [ ] Show a local/demo kitchen receipt confirmation containing each dish and
       quantity; do not add a kitchen screen or remote integration.

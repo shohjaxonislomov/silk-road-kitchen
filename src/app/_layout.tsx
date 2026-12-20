@@ -1,18 +1,31 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Tabs } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+const colors = {
+  cream: '#FFF8EC',
+  ink: '#2C2118',
+  rust: '#963D20',
+  muted: '#594638',
+};
 
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <>
+      <StatusBar style="dark" />
+      <Tabs
+        screenOptions={{
+          headerShown: false,
+          sceneStyle: { backgroundColor: colors.cream },
+          tabBarActiveTintColor: colors.rust,
+          tabBarInactiveTintColor: colors.muted,
+          tabBarLabelStyle: { fontSize: 18, fontWeight: '600' },
+          tabBarItemStyle: { minHeight: 64, paddingVertical: 8 },
+          tabBarStyle: { minHeight: 72, backgroundColor: '#FFFFFF', borderTopColor: '#E4D4BC' },
+        }}>
+        <Tabs.Screen name="index" options={{ title: 'Home', tabBarAccessibilityLabel: 'Home tab' }} />
+        <Tabs.Screen name="menu" options={{ title: 'Menu', tabBarAccessibilityLabel: 'Menu tab' }} />
+        <Tabs.Screen name="bookings" options={{ title: 'My Bookings', tabBarAccessibilityLabel: 'My Bookings tab' }} />
+      </Tabs>
+    </>
   );
 }

@@ -1,98 +1,120 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+const colors = {
+  cream: '#FFF8EC',
+  paper: '#FFFFFF',
+  ink: '#2C2118',
+  muted: '#594638',
+  rust: '#963D20',
+  rustDark: '#702B16',
+  gold: '#D49A37',
+  paleGold: '#F2D9A5',
+};
 
 export default function HomeScreen() {
+  const router = useRouter();
+  const [showBookingPlaceholder, setShowBookingPlaceholder] = useState(false);
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView contentContainerStyle={styles.content}>
+        {showBookingPlaceholder ? (
+          <>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => setShowBookingPlaceholder(false)}
+              style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}>
+              <Text style={styles.secondaryButtonText}>Back</Text>
+            </Pressable>
+            <Text accessibilityRole="header" style={styles.bookingMessage}>Booking is coming soon.</Text>
+          </>
+        ) : (
+          <>
+        <Text style={styles.eyebrow}>WELCOME</Text>
+        <Text style={styles.title}>Silk Road{ '\n' }Kitchen</Text>
+        <Text style={styles.intro}>A warm table, rich traditions, and good food shared together.</Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <View accessibilityLabel="Restaurant photo placeholder" style={styles.photo}>
+          <View style={styles.sun} />
+          <View style={styles.archOuter}>
+            <View style={styles.archInner} />
+          </View>
+          <View style={styles.photoCaption}>
+            <Text style={styles.photoCaptionText}>RESTAURANT PHOTO PLACEHOLDER</Text>
+          </View>
+        </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <View style={styles.hoursCard}>
+          <Text style={styles.hoursLabel}>OPENING HOURS</Text>
+          <Text style={styles.hours}>Daily, 11:00–23:00</Text>
+        </View>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => setShowBookingPlaceholder(true)}
+          style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}>
+          <Text style={styles.primaryButtonText}>Book a table</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.navigate('/menu')}
+          style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}>
+          <Text style={styles.secondaryButtonText}>View menu</Text>
+        </Pressable>
+          </>
+        )}
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  safeArea: { flex: 1, backgroundColor: colors.cream },
+  content: { width: '100%', maxWidth: 620, alignSelf: 'center', padding: 24, paddingBottom: 28 },
+  eyebrow: { color: colors.rust, fontSize: 18, fontWeight: '700', letterSpacing: 3, marginTop: 10 },
+  title: { color: colors.ink, fontSize: 42, lineHeight: 48, fontWeight: '800', marginTop: 8 },
+  intro: { color: colors.muted, fontSize: 18, lineHeight: 27, marginTop: 12, marginBottom: 20 },
+  photo: {
+    height: 210,
+    overflow: 'hidden',
+    borderRadius: 22,
+    backgroundColor: '#E7B85F',
     justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    borderWidth: 1,
+    borderColor: '#B97A2E',
   },
-  heroSection: {
+  sun: { position: 'absolute', width: 74, height: 74, borderRadius: 37, backgroundColor: colors.paleGold, top: 24, right: 46 },
+  archOuter: {
+    position: 'absolute',
+    bottom: 0,
+    width: 150,
+    height: 150,
+    borderTopLeftRadius: 80,
+    borderTopRightRadius: 80,
+    backgroundColor: colors.rust,
     alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    justifyContent: 'flex-end',
   },
-  title: {
-    textAlign: 'center',
+  archInner: {
+    width: 78,
+    height: 100,
+    borderTopLeftRadius: 42,
+    borderTopRightRadius: 42,
+    backgroundColor: '#F7E6C8',
   },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+  photoCaption: { position: 'absolute', left: 0, right: 0, bottom: 0, padding: 12, backgroundColor: 'rgba(44,33,24,0.88)' },
+  photoCaptionText: { color: '#FFFFFF', textAlign: 'center', fontSize: 18, fontWeight: '700', letterSpacing: 1 },
+  hoursCard: { backgroundColor: colors.paper, borderRadius: 16, padding: 18, marginTop: 18, marginBottom: 18, borderLeftWidth: 5, borderLeftColor: colors.gold },
+  hoursLabel: { color: colors.rustDark, fontSize: 18, fontWeight: '700', letterSpacing: 1 },
+  hours: { color: colors.ink, fontSize: 20, fontWeight: '600', marginTop: 6 },
+  primaryButton: { minHeight: 60, borderRadius: 14, backgroundColor: colors.rust, justifyContent: 'center', alignItems: 'center', marginBottom: 12 },
+  primaryButtonText: { color: '#FFFFFF', fontSize: 20, fontWeight: '700' },
+  secondaryButton: { minHeight: 60, borderRadius: 14, backgroundColor: colors.paper, borderWidth: 2, borderColor: colors.rust, justifyContent: 'center', alignItems: 'center' },
+  secondaryButtonText: { color: colors.rustDark, fontSize: 20, fontWeight: '700' },
+  bookingMessage: { color: colors.ink, fontSize: 24, fontWeight: '700', marginTop: 24 },
+  pressed: { opacity: 0.82 },
 });
