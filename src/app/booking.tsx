@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 import { findAvailableTable, Table } from '../data/availability';
+import { useBookingStore } from '../data/bookingStore';
 
 const colors = { cream: '#FFF8EC', paper: '#FFFFFF', ink: '#2C2118', muted: '#594638', rust: '#963D20', rustDark: '#702B16', gold: '#D49A37' };
 type Errors = Partial<Record<'date' | 'time' | 'guests' | 'name' | 'phone', string>>;
@@ -14,6 +16,8 @@ function localDateString(date: Date): string {
 }
 
 export default function BookingScreen() {
+  const router = useRouter();
+  const store = useBookingStore();
   const [date, setDate] = useState(localDateString(new Date()));
   const [time, setTime] = useState('19:00');
   const [guests, setGuests] = useState('2');
@@ -41,7 +45,7 @@ export default function BookingScreen() {
     if (!phone.trim()) nextErrors.phone = 'Enter your phone number.';
     setErrors(nextErrors);
     setResult(undefined);
-    if (Object.keys(nextErrors).length === 0) setResult(findAvailableTable(date, time, guestCount) ?? null);
+    if (Object.keys(nextErrors).length === 0) setResult(findAvailableTable(date, time, guestCount, store.bookings.map((booking) => ({ date: booking.date, time: booking.time, tableId: booking.tableId }))) ?? null);
   }
 
   function field(label: string, value: string, onChangeText: (value: string) => void, placeholder: string, error?: string, keyboardType: 'default' | 'phone-pad' | 'numeric' = 'default') {
@@ -72,6 +76,9 @@ export default function BookingScreen() {
             <Text style={styles.resultTitle}>Table available</Text>
             <Text style={styles.resultText}>Table {result.number} can seat your party at {time} on {date}.</Text>
             <Text style={styles.note}>This is an availability check only. Your table is not booked yet.</Text>
+            <Pressable accessibilityRole="button" onPress={() => { store.setDraft({ date, time, guests: Number(guests), name: name.trim(), phone: phone.trim(), table: result }); router.push('/preorder' as never); }} style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
+              <Text style={styles.buttonText}>Continue to pre-order</Text>
+            </Pressable>
           </View>
         ) : result === null ? (
           <View accessibilityLiveRegion="polite" style={styles.resultCard}>

@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { BookingProvider } from '../data/bookingStore';
 
 const colors = {
   cream: '#FFF8EC',
@@ -10,7 +11,7 @@ const colors = {
 
 export default function RootLayout() {
   return (
-    <>
+    <BookingProvider>
       <StatusBar style="dark" />
       <Tabs
         screenOptions={{
@@ -26,7 +27,9 @@ export default function RootLayout() {
         <Tabs.Screen name="menu" options={{ title: 'Menu', tabBarAccessibilityLabel: 'Menu tab' }} />
         <Tabs.Screen name="bookings" options={{ title: 'My Bookings', tabBarAccessibilityLabel: 'My Bookings tab' }} />
         <Tabs.Screen name="booking" options={{ href: null }} />
+        <Tabs.Screen name="preorder" options={{ href: null }} />
+        <Tabs.Screen name="confirmation" options={{ href: null }} />
       </Tabs>
-    </>
+    </BookingProvider>
   );
 }

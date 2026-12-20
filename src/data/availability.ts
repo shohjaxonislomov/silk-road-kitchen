@@ -27,10 +27,11 @@ export const existingBookings: ExistingBooking[] = [
   { date: tomorrowDate, time: '19:00', tableId: 'table-6' },
 ];
 
-export function findAvailableTable(date: string, time: string, guests: number): Table | undefined {
+export function findAvailableTable(date: string, time: string, guests: number, currentBookings: ExistingBooking[] = []): Table | undefined {
   const bookedTableIds = existingBookings
     .filter((booking) => booking.date === date && booking.time === time)
     .map((booking) => booking.tableId);
+  currentBookings.filter((booking) => booking.date === date && booking.time === time).forEach((booking) => bookedTableIds.push(booking.tableId));
 
   return tables.find((table) => table.seats >= guests && !bookedTableIds.includes(table.id));
 }
