@@ -18,12 +18,12 @@ relationships in `docs/uml/class-diagram.jpg`.
 - [x] Apply the warm, high-contrast base styles and minimum text/button sizes.
 
 ## Phase A — Menu list and dish details (Phases 2+3)
-- [ ] Add fixed TypeScript `MenuItem` mock data with IDs, local image paths,
+- [x] Add fixed TypeScript `MenuItem` mock data with IDs, local image paths,
       category, UZS price, and preparation time in minutes (`prepTimeMin`).
-- [ ] Show menu items grouped by category with photo, name, and clear UZS price.
-- [ ] Make each menu item open its details screen.
-- [ ] Show the selected dish photo, name, price, and preparation time in minutes.
-- [ ] Add an **Add to pre-order** button placeholder; the action remains a
+- [x] Show menu items grouped by category with photo, name, and clear UZS price.
+- [x] Make each menu item open its details screen.
+- [x] Show the selected dish photo, name, price, and preparation time in minutes.
+- [x] Add an **Add to pre-order** button placeholder; the action remains a
       placeholder until Phase C.
 
 ## Phase B — Booking form and table availability (Phases 4+5)
